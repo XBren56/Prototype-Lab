@@ -1,0 +1,137 @@
+/* Website appearance: colors, spacing, layout and form styling. */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.6 system-ui,sans-serif;
+    background: #f4f6f8;
+    color: #142536;
+}
+
+header {
+    background: #102536;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+a {
+    color: inherit;
+}
+
+nav a {
+    text-decoration: none;
+}
+
+.hero {
+    background: #102536;
+    color: white;
+    padding: 80px 6%;
+    border-bottom: 5px solid #30c6b2;
+}
+
+h1 {
+    font-size: clamp(38px,7vw,76px);
+    line-height: 1.05;
+    max-width: 850px;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+section {
+    padding: 40px 6%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 16px;
+}
+
+.tile,form {
+    background: white;
+    border: 1px solid #d9e1e7;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.tag {
+    color: #08786c;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero .tag {
+    color: #63e5d2;
+}
+
+button,.cta {
+    display: inline-block;
+    background: #08786c;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 13px 20px;
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+input,textarea,select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aab9c5;
+    border-radius: 6px;
+    font: inherit;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+footer {
+    background: #102536;
+    color: white;
+    padding: 25px 6%;
+}
+
+.note {
+    color: #526575;
+}
+
+button {
+    margin-top: 15px;
+}
+
+button.secondary {
+    background: #43576a;
+}
+
+button:focus,a:focus,input:focus,textarea:focus {
+    outline: 3px solid #30c6b2;
+}
+
