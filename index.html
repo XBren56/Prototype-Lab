@@ -1,10 +1,138 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prototype Lab | Design. Build. Test.</title><style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#f4f6f8;color:#142536}header{background:#102536;color:white;padding:20px 6%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}nav{display:flex;gap:18px;flex-wrap:wrap}a{color:inherit}nav a{text-decoration:none}.hero{background:#102536;color:white;padding:80px 6%;border-bottom:5px solid #30c6b2}h1{font-size:clamp(38px,7vw,76px);line-height:1.05;max-width:850px;margin:15px 0}h2{font-size:32px}section{padding:40px 6%;max-width:1300px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.tile,form{background:white;border:1px solid #d9e1e7;border-radius:12px;padding:24px}.tag{color:#08786c;font-weight:700;letter-spacing:2px}.hero .tag{color:#63e5d2}button,.cta{display:inline-block;background:#08786c;color:white;border:0;border-radius:7px;padding:13px 20px;font:inherit;font-weight:bold;text-decoration:none;cursor:pointer}label{display:block;font-weight:600;margin-top:12px}input,textarea,select{width:100%;padding:12px;border:1px solid #aab9c5;border-radius:6px;font:inherit}textarea{min-height:100px}footer{background:#102536;color:white;padding:25px 6%}.note{color:#526575}button{margin-top:15px}button.secondary{background:#43576a}button:focus,a:focus,input:focus,textarea:focus{outline:3px solid #30c6b2}</style></head><body>
-<header><strong>PROTOTYPE / LAB</strong><nav><a href="#services">Services</a><a href="#process">Process</a><a href="#projects">Projects</a><a href="#request">Request a project</a></nav></header>
-<main><div class="hero"><div class="tag">INDEPENDENT DESIGN & PROTOTYPING</div><h1>Turn an idea into something that works.</h1><p>From a problem or sketch to a tested prototype and a documented handoff.</p><a class="cta" href="#request">Start a project</a></div>
-<section id="services"><div class="tag">01 / CAPABILITIES</div><h2>What we can develop</h2><div class="grid"><article class="tile"><h3>Physical product design</h3><p>Concept development, CAD, material selection and prototype planning.</p></article><article class="tile"><h3>Electronics & embedded systems</h3><p>Sensor concepts, circuits, microcontrollers and integrated device prototypes.</p></article><article class="tile"><h3>Software & websites</h3><p>Interfaces, websites, applications and functional software prototypes.</p></article><article class="tile"><h3>Integrated systems</h3><p>Combine mechanical, electronic and software components into a proof of concept.</p></article></div></section>
-<section id="process"><div class="tag">02 / WORKFLOW</div><h2>From problem to handoff</h2><div class="grid"><article class="tile"><div class="tag">01</div><h3>Discover</h3><p>Define the problem, requirements and success criteria.</p></article><article class="tile"><div class="tag">02</div><h3>Design</h3><p>Research, compare concepts and prepare drawings or CAD.</p></article><article class="tile"><div class="tag">03</div><h3>Build</h3><p>Develop a prototype and document materials and revisions.</p></article><article class="tile"><div class="tag">04</div><h3>Test</h3><p>Evaluate performance against agreed requirements.</p></article><article class="tile"><div class="tag">05</div><h3>Refine</h3><p>Review results with the customer and improve the design.</p></article><article class="tile"><div class="tag">06</div><h3>Transfer</h3><p>Deliver agreed files, documentation and production recommendations.</p></article></div></section>
-<section id="projects"><div class="tag">03 / PORTFOLIO</div><h2>Project showcase</h2><div class="tile"><p>Project case studies will be added as prototypes are completed and approved for publication.</p></div></section>
-<section id="request"><div class="tag">04 / PROJECT INTAKE</div><h2>Tell us what you want to build</h2><form id="intake"><p class="note">This demonstration form saves a draft on your device or exports a request file. It does not send information to the business. Avoid confidential information.</p><label for="name">Name</label><input id="name" name="name" required><label for="email">Email</label><input id="email" name="email" type="email" required><label for="type">Project type</label><select id="type" name="type"><option>Physical product</option><option>Electronics</option><option>Software / website</option><option>Integrated system</option><option>Other</option></select><label for="problem">Problem or idea</label><textarea id="problem" name="problem" required></textarea><label for="goals">Requirements and success criteria</label><textarea id="goals" name="goals"></textarea><label for="budget">Estimated budget</label><input id="budget" name="budget"><label for="deadline">Desired completion date</label><input id="deadline" name="deadline" type="date"><button type="submit">Export project request</button> <button type="button" class="secondary" id="save">Save local draft</button> <button type="button" class="secondary" id="clear">Clear draft</button><p id="status" role="status"></p></form></section></main><footer>Prototype Lab · Concept-stage business website · Services subject to project review.</footer>
-<script>const f=document.querySelector('#intake'),status=document.querySelector('#status'),key='prototype-lab-draft';const data=()=>Object.fromEntries(new FormData(f));try{const d=JSON.parse(localStorage.getItem(key)||'{}');for(const [k,v] of Object.entries(d))if(f.elements.namedItem(k))f.elements.namedItem(k).value=v}catch(e){}document.querySelector('#save').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(data()));status.textContent='Draft saved on this device.'}catch(e){status.textContent='Local storage unavailable. Export your request instead.'}};document.querySelector('#clear').onclick=()=>{f.reset();try{localStorage.removeItem(key)}catch(e){}status.textContent='Draft cleared.'};f.onsubmit=e=>{e.preventDefault();const url=URL.createObjectURL(new Blob([JSON.stringify(data(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='prototype-lab-request.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Request exported, not submitted.'};</script></body></html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Prototype Lab | Design. Build. Test.
+        </title>
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+
+    <!-- Navigation: links jump to sections on this page. -->
+    <header>
+            <strong>PROTOTYPE / LAB</strong>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#projects">Projects</a>
+                <a href="#request">Request a project</a>
+            </nav>
+        </header>
+        <main>
+            <div class="hero">
+                <div class="tag">INDEPENDENT DESIGN &amp; PROTOTYPING</div>
+                <h1>Turn an idea into something that works.</h1>
+                <p>From a problem or sketch to a tested prototype and a documented handoff.</p>
+                <a class="cta" href="#request">Start a project</a>
+            </div>
+
+        <!-- Services: each article is one service card. -->
+        <section id="services">
+                <div class="tag">01 / CAPABILITIES</div>
+                <h2>What we can develop</h2>
+                <div class="grid">
+                    <article class="tile">
+                        <h3>Physical product design</h3>
+                        <p>Concept development, CAD, material selection and prototype planning.</p>
+                    </article>
+                    <article class="tile">
+                        <h3>Electronics &amp; embedded systems</h3>
+                        <p>Sensor concepts, circuits, microcontrollers and integrated device prototypes.</p>
+                    </article>
+                    <article class="tile">
+                        <h3>Software &amp; websites</h3>
+                        <p>Interfaces, websites, applications and functional software prototypes.</p>
+                    </article>
+                    <article class="tile">
+                        <h3>Integrated systems</h3>
+                        <p>Combine mechanical, electronic and software components into a proof of concept.</p>
+                    </article>
+                </div>
+            </section>
+
+        <!-- Engineering workflow: six steps. -->
+        <section id="process">
+                <div class="tag">02 / WORKFLOW</div>
+                <h2>From problem to handoff</h2>
+                <div class="grid">
+                    <article class="tile">
+                        <div class="tag">01</div>
+                        <h3>Discover</h3>
+                        <p>Define the problem, requirements and success criteria.</p>
+                    </article>
+                    <article class="tile">
+                        <div class="tag">02</div>
+                        <h3>Design</h3>
+                        <p>Research, compare concepts and prepare drawings or CAD.</p>
+                    </article>
+                    <article class="tile">
+                        <div class="tag">03</div>
+                        <h3>Build</h3>
+                        <p>Develop a prototype and document materials and revisions.</p>
+                    </article>
+                    <article class="tile">
+                        <div class="tag">04</div>
+                        <h3>Test</h3>
+                        <p>Evaluate performance against agreed requirements.</p>
+                    </article>
+                    <article class="tile">
+                        <div class="tag">05</div>
+                        <h3>Refine</h3>
+                        <p>Review results with the customer and improve the design.</p>
+                    </article>
+                    <article class="tile">
+                        <div class="tag">06</div>
+                        <h3>Transfer</h3>
+                        <p>Deliver agreed files, documentation and production recommendations.</p>
+                    </article>
+                </div>
+            </section>
+
+        <!-- Portfolio: add completed projects here. -->
+        <section id="projects">
+                <div class="tag">03 / PORTFOLIO</div>
+                <h2>Project showcase</h2>
+                <div class="tile">
+                    <p>Project case studies will be added as prototypes are completed and approved for publication.</p>
+                </div>
+            </section>
+
+        <!-- Customer intake: JavaScript handles saving and exporting. -->
+        <section id="request">
+                <div class="tag">04 / PROJECT INTAKE</div>
+                <h2>Tell us what you want to build</h2>
+                <form id="intake">
+                    <p class="note">This demonstration form saves a draft on your device or exports a request file. It does not send information to the business. Avoid confidential information.</p>
+                    <label for="name">Name</label>
+                    <input id="name" name="name" required>
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" required>
+                    <label for="type">Project type</label>
+                    <select id="type" name="type">
+                        <option>Physical product</option>
+                        <option>Electronics</option>
+                        <option>Software / website</option>
+                        <option>Integrated system</option>
+                        <option>Other</option>
+                    </select>
+                    <label for="problem">Problem or idea</label>
+                    <textarea id="problem" name="problem" required></textarea>
+                    <label for="goals">Requirements and success criteria</label>
+                    <textarea id="goals" name="goals"></textarea>
+                    <label for="budget">Estimated budget</label>
+                    <input id="budget" name="budget">
+                    <label for="deadline">Desired completion date</label>
+                    <input id="deadline" name="deadline" type="date">
+                    <button type="submit">Export project request</button>
+                    <button type="button" class="secondary" id="save">Save local draft</button>
+                    <button type="button" class="secondary" id="clear">Clear draft</button>
+                    <p id="status" role="status"></p>
+                </form>
+            </section>
+        </main>
+        <footer>Prototype Lab · Concept-stage business website · Services subject to project review.</footer>
+        <script src="js/intake.js"></script>
+    </body>
+</html>
