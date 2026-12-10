@@ -74,7 +74,7 @@ document.querySelector("#export-records").addEventListener("click", function () 
     const url = URL.createObjectURL(file);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "prototype-lab-records.json";
+    link.download = "prototype-studio-records.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
