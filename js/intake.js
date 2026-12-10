@@ -61,7 +61,7 @@ function exportRequest(event) {
     const downloadUrl = URL.createObjectURL(requestFile);
     const downloadLink = document.createElement("a");
     downloadLink.href = downloadUrl;
-    downloadLink.download = "prototype-lab-request.json";
+    downloadLink.download = "prototype-studio-request.json";
     downloadLink.click();
     setTimeout(function () {
         URL.revokeObjectURL(downloadUrl);
