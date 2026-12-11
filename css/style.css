@@ -135,3 +135,15 @@ button:focus,a:focus,input:focus,textarea:focus {
     outline: 3px solid #30c6b2;
 }
 
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo {
+    display: block;
+    width: 150px;
+    max-width: 45vw;
+    height: auto;
+}
