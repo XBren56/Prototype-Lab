@@ -1,7 +1,7 @@
 // Find the HTML form and its status message.
 const projectForm = document.querySelector("#intake");
 const statusMessage = document.querySelector("#status");
-const storageKey = "prototype-lab-draft";
+const storageKey = "prototype-studio-draft";
 
 // Read the form fields and turn them into a JavaScript object.
 function readForm() {
