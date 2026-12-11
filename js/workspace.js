@@ -1,5 +1,5 @@
 // The workspace uses browser storage, not a shared database.
-const storageKey = "prototype-lab-business-records";
+const storageKey = "prototype-studio-business-records";
 const recordsContainer = document.querySelector("#records");
 const statusMessage = document.querySelector("#record-status");
 let records = [];
