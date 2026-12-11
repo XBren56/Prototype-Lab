@@ -1,4 +1,4 @@
-# Learn the Prototype Lab website
+# Learn the Prototype Studio website
 
 Start with `index.html`: HTML controls content and structure. Each section has an ID used by navigation links. Each article with class `tile` is a card.
 
